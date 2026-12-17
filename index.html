@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>СУПЕР КРСТОЗБОР — Скандинавка</title>
-  <!-- Tailwind CSS for minimalist responsive utilities -->
+  <title>КОТЕЛЕЦ — Македонска скандинавка</title>
+  <!-- Tailwind CSS for clean responsive layout utilities -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts with full Macedonian Cyrillic support -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,17 +14,19 @@
     rel="stylesheet"
   />
   <style>
+    /* Classic Vintage Macedonian Newspaper Palette */
     :root {
-      --paper-bg: #f7f4ec;
+      --paper-bg: #f6f3ea;
       --paper-card: #fcfaf4;
-      --border-ink: #2b2620;
-      --clue-bg: #ebe4d5;
-      --clue-bg-hover: #dfd6c3;
+      --ink-border: #2b2723;
+      --clue-bg: #e8e1d1;
+      --clue-bg-hover: #ddd4be;
       --cell-bg: #ffffff;
       --active-word: #eef2ff;
       --active-cell: #fde68a;
-      --ink: #1e1b18;
-      --ink-muted: #575046;
+      --active-cell-ring: #d97706;
+      --ink: #221f1b;
+      --ink-muted: #5c5449;
       --correct-bg: #dcfce7;
       --correct-ink: #166534;
       --wrong-bg: #fee2e2;
@@ -45,68 +47,43 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      /* Subtle vintage newspaper texture */
-      background-image: radial-gradient(rgba(43, 38, 32, 0.03) 1px, transparent 0);
-      background-size: 18px 18px;
+      /* Subtle vintage paper grain texture */
+      background-image:
+        radial-gradient(rgba(43, 39, 35, 0.035) 1px, transparent 0),
+        radial-gradient(rgba(43, 39, 35, 0.02) 1px, transparent 0);
+      background-size: 20px 20px;
+      background-position: 0 0, 10px 10px;
     }
 
     .serif-title {
       font-family: 'Playfair Display', Georgia, serif;
     }
 
-    /* Main Newspaper Frame */
-    .newspaper-sheet {
+    .sheet-container {
       width: 100%;
-      max-width: 900px;
-      padding: 0.75rem;
+      max-width: 780px;
+      padding: 0.75rem 1rem;
     }
 
-    .grid-frame {
-      display: flex;
-      align-items: stretch;
-      gap: 0.4rem;
-      width: 100%;
-    }
-
-    /* Subtle Vertical Magazine Margin Label like "Супер 33" */
-    .side-margin-label {
-      writing-mode: vertical-rl;
-      transform: rotate(180deg);
-      font-family: 'Playfair Display', Georgia, serif;
-      font-weight: 700;
-      font-size: 0.9rem;
-      letter-spacing: 0.35em;
-      color: var(--ink-muted);
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0.5rem 0.15rem;
-      user-select: none;
-    }
-
-    @media (min-width: 640px) {
-      .side-margin-label {
-        display: flex;
-      }
-    }
-
-    /* 11x11 Scandinavian Crossword Grid */
+    /* 9x9 Scandinavian Crossword Grid */
     .crossword-grid {
-      flex: 1;
+      width: 100%;
       display: grid;
-      grid-template-columns: repeat(11, 1fr);
-      border-top: 2.5px solid var(--border-ink);
-      border-left: 2.5px solid var(--border-ink);
-      background-color: var(--border-ink);
-      box-shadow: 0 10px 30px rgba(43, 38, 32, 0.09);
+      grid-template-columns: repeat(9, 1fr);
+      border-top: 2.5px solid var(--ink-border);
+      border-left: 2.5px solid var(--ink-border);
+      background-color: var(--ink-border);
+      box-shadow: 0 12px 32px rgba(43, 39, 35, 0.1);
       user-select: none;
+      border-radius: 2px;
+      overflow: hidden;
     }
 
     .grid-cell {
       position: relative;
       aspect-ratio: 1 / 1;
-      border-right: 1px solid var(--border-ink);
-      border-bottom: 1px solid var(--border-ink);
+      border-right: 1px solid var(--ink-border);
+      border-bottom: 1px solid var(--ink-border);
       background-color: var(--cell-bg);
       display: flex;
       align-items: center;
@@ -114,18 +91,19 @@
       overflow: hidden;
     }
 
-    /* Thick outer right & bottom frame */
-    .grid-cell:nth-child(11n) {
-      border-right: 2.5px solid var(--border-ink);
-    }
-    .grid-cell:nth-child(n + 111) {
-      border-bottom: 2.5px solid var(--border-ink);
+    /* Thick outer right & bottom newspaper frame */
+    .grid-cell:nth-child(9n) {
+      border-right: 2.5px solid var(--ink-border);
     }
 
-    /* Emblem Corner Cell: СУПЕР БЛА БЛА */
-    .emblem-cell {
-      background-color: #2b2620;
-      color: #f7f4ec;
+    .grid-cell:nth-child(n + 73) {
+      border-bottom: 2.5px solid var(--ink-border);
+    }
+
+    /* Logo Cell at (0,0) */
+    .logo-cell {
+      background-color: var(--ink-border);
+      color: var(--paper-bg);
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -133,92 +111,69 @@
       text-align: center;
       padding: 2px;
       font-weight: 800;
-      font-size: clamp(0.36rem, 0.9vw, 0.58rem);
-      line-height: 1.05;
-      letter-spacing: 0.04em;
+      font-size: clamp(0.42rem, 1.15vw, 0.72rem);
+      line-height: 1.08;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    /* Clue Cells (Single & Split Double-Clue) */
+    /* Clue Cells */
     .clue-cell {
       background-color: var(--clue-bg);
-      padding: 1px;
+      padding: 2px 3px;
       cursor: pointer;
       display: flex;
-      flex-direction: column;
-      justify-content: center;
       align-items: center;
+      justify-content: center;
       text-align: center;
-      transition: background-color 0.14s ease;
+      transition: background-color 0.15s ease;
     }
 
     .clue-cell:hover {
       background-color: var(--clue-bg-hover);
     }
 
-    .clue-split {
-      display: flex;
-      flex-direction: column;
-      width: 100%;
-      height: 100%;
-      justify-content: space-between;
-    }
-
-    .clue-part {
-      position: relative;
-      flex: 1;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1px 2px;
-      font-size: clamp(0.32rem, 0.85vw, 0.54rem);
-      line-height: 1.02;
+    .clue-text {
+      font-size: clamp(0.36rem, 1.02vw, 0.62rem);
+      line-height: 1.08;
       font-weight: 700;
       color: var(--ink);
       text-transform: uppercase;
       word-break: break-word;
       hyphens: auto;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.015em;
+      padding-bottom: 4px;
     }
 
-    .clue-split .clue-part:first-child {
-      border-bottom: 1px solid rgba(43, 38, 32, 0.45);
-    }
-
-    .clue-part:hover {
-      background-color: rgba(43, 38, 32, 0.06);
-    }
-
-    /* Subtle Directional Arrows */
+    /* Directional Arrows inside clue cells */
     .clue-arrow {
       position: absolute;
-      font-size: clamp(0.38rem, 0.9vw, 0.55rem);
+      font-size: clamp(0.46rem, 1.1vw, 0.7rem);
       line-height: 1;
-      color: #2b2620;
       font-weight: 800;
+      color: var(--ink-border);
       pointer-events: none;
     }
 
     .arrow-right {
-      right: 1px;
-      bottom: 0px;
+      right: 3px;
+      bottom: 1px;
     }
 
     .arrow-down {
-      right: 2px;
-      bottom: -1px;
+      right: 3px;
+      bottom: 1px;
     }
 
-    /* Decorative Newspaper Hatch Cell */
-    .blank-cell {
-      background-color: #ddd5c5;
+    /* Decorative Hatched Separator / Filled Cells */
+    .decorative-cell {
+      background-color: #d9d0bd;
       background-image: repeating-linear-gradient(
         -45deg,
         transparent,
-        transparent 4px,
-        rgba(43, 38, 32, 0.08) 4px,
-        rgba(43, 38, 32, 0.08) 8px
+        transparent 5px,
+        rgba(43, 39, 35, 0.09) 5px,
+        rgba(43, 39, 35, 0.09) 10px
       );
     }
 
@@ -234,14 +189,14 @@
 
     .letter-cell.active-cell {
       background-color: var(--active-cell);
-      box-shadow: inset 0 0 0 2px #d97706;
+      box-shadow: inset 0 0 0 2px var(--active-cell-ring);
     }
 
     .letter-cell.status-correct {
       background-color: var(--correct-bg);
     }
 
-    .letter-cell.status-correct input {
+    .letter-cell.status-correct .cell-input {
       color: var(--correct-ink);
     }
 
@@ -249,7 +204,7 @@
       background-color: var(--wrong-bg);
     }
 
-    .letter-cell.status-wrong input {
+    .letter-cell.status-wrong .cell-input {
       color: var(--wrong-ink);
     }
 
@@ -259,7 +214,7 @@
       border: none;
       background: transparent;
       text-align: center;
-      font-size: clamp(0.85rem, 2.7vw, 1.55rem);
+      font-size: clamp(1rem, 3.4vw, 1.95rem);
       font-weight: 700;
       color: var(--ink);
       text-transform: uppercase;
@@ -270,21 +225,21 @@
       cursor: pointer;
     }
 
-    /* Vintage Minimalist Buttons */
+    /* Minimalist Newspaper Action Buttons */
     .ctrl-btn {
-      font-size: 0.85rem;
+      font-size: 0.875rem;
       font-weight: 600;
-      padding: 0.5rem 0.95rem;
-      border-radius: 0.35rem;
-      border: 1.5px solid var(--border-ink);
+      padding: 0.55rem 1rem;
+      border-radius: 0.375rem;
+      border: 1.5px solid var(--ink-border);
       background-color: var(--paper-card);
       color: var(--ink);
       cursor: pointer;
-      transition: all 0.14s ease;
+      transition: all 0.15s ease;
     }
 
     .ctrl-btn:hover {
-      background-color: var(--border-ink);
+      background-color: var(--ink-border);
       color: var(--paper-bg);
     }
 
@@ -293,19 +248,19 @@
     }
 
     .ctrl-btn.primary {
-      background-color: var(--border-ink);
+      background-color: var(--ink-border);
       color: var(--paper-bg);
     }
 
     .ctrl-btn.primary:hover {
-      background-color: #463e35;
+      background-color: #463f38;
     }
 
-    /* Celebration Modal */
+    /* Congratulatory Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(30, 27, 24, 0.55);
+      background: rgba(34, 31, 27, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -318,8 +273,8 @@
     }
 
     .modal-card {
-      background: var(--paper-bg);
-      border: 2.5px solid var(--border-ink);
+      background-color: var(--paper-bg);
+      border: 2.5px solid var(--ink-border);
       border-radius: 0.5rem;
       max-width: 390px;
       width: 100%;
@@ -330,65 +285,50 @@
   </style>
 </head>
 <body>
-  <!-- Newspaper Header -->
-  <header class="newspaper-sheet pt-5 pb-2">
-    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#2b2620] pb-2">
-      <div class="flex items-baseline gap-2.5">
-        <h1 class="serif-title text-2xl sm:text-3xl font-extrabold tracking-wider text-[#1e1b18]">
-          СУПЕР КРСТОЗБОР
+  <!-- Header & Active Clue Bar -->
+  <header class="sheet-container pt-6 pb-2">
+    <div class="flex flex-wrap items-baseline justify-between gap-2 border-b-2 border-[#2b2723] pb-2">
+      <div>
+        <h1 class="serif-title text-2xl sm:text-4xl font-extrabold tracking-wide text-[#221f1b]">
+          КОТЕЛЕЦ
         </h1>
-        <span class="hidden sm:inline text-xs font-semibold uppercase tracking-[0.2em] text-[#575046]">
-          Скандинавка
-        </span>
+        <p class="text-xs sm:text-sm font-semibold uppercase tracking-[0.18em] text-[#5c5449] mt-0.5">
+          Македонска скандинавка
+        </p>
       </div>
-      <div class="text-xs font-semibold uppercase tracking-widest text-[#575046]">
-        11 × 11 · Број 33
+      <div class="text-xs font-semibold uppercase tracking-widest text-[#5c5449]">
+        9 × 9
       </div>
     </div>
 
-    <!-- Active Clue Display Bar -->
+    <!-- Active Clue Bar -->
     <div
       id="active-clue-bar"
-      class="w-full mt-3 px-3 py-2 bg-[#ebe4d5] border border-[#2b2620] rounded-sm text-sm sm:text-base font-medium text-[#1e1b18] min-h-[2.6rem] flex items-center gap-2.5 shadow-sm"
+      class="w-full mt-3 px-3.5 py-2.5 bg-[#e8e1d1] border border-[#2b2723] rounded text-sm sm:text-base font-medium text-[#221f1b] min-h-[2.85rem] flex items-center gap-2.5 shadow-sm"
     >
       <span
         id="active-dir-badge"
-        class="text-xs font-extrabold uppercase px-1.5 py-0.5 bg-[#2b2620] text-[#f7f4ec] rounded-sm shrink-0"
+        class="text-xs font-extrabold uppercase px-2 py-0.5 bg-[#2b2723] text-[#f6f3ea] rounded-sm shrink-0 tracking-wide"
       >
-        →
+        → Хоризонтално
       </span>
       <span id="active-clue-text" class="leading-snug">
-        Изберете поле за да започнете со решавање.
+        Изберете поле или опис за да започнете.
       </span>
     </div>
   </header>
 
-  <!-- Main Grid Section -->
-  <main class="newspaper-sheet flex-1 flex flex-col items-center">
-    <div class="grid-frame">
-      <!-- Subtle Left Vertical Label (Desktop) -->
-      <div class="side-margin-label" aria-hidden="true">
-        <span>СУПЕР БЛА БЛА</span>
-        <span>• • •</span>
-      </div>
-
-      <!-- 11x11 Interactive Grid -->
-      <div
-        id="crossword-grid"
-        class="crossword-grid"
-        role="grid"
-        aria-label="Македонски Скандинавка Крстозбор 11 на 11"
-      ></div>
-
-      <!-- Subtle Right Vertical Magazine Page Number -->
-      <div class="side-margin-label" aria-hidden="true">
-        <span>КРСТОЗБОР</span>
-        <span>33</span>
-      </div>
-    </div>
+  <!-- Main Crossword Grid & Controls -->
+  <main class="sheet-container flex-1 flex flex-col items-center">
+    <div
+      id="crossword-grid"
+      class="crossword-grid"
+      role="grid"
+      aria-label="КОТЕЛЕЦ — Македонска скандинавка 9 на 9"
+    ></div>
 
     <!-- Control Buttons -->
-    <div class="w-full mt-5 mb-3 flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+    <div class="w-full mt-5 mb-3 flex flex-wrap items-center justify-center gap-2 sm:gap-3">
       <button id="btn-check" class="ctrl-btn primary" type="button">
         Провери
       </button>
@@ -403,21 +343,21 @@
       </button>
     </div>
 
-    <!-- Status / Tip Line -->
-    <p id="status-message" class="text-xs sm:text-sm text-[#575046] text-center mb-6 min-h-[1.25rem]">
-      Совет: Користете македонска кирилица. Кликнете двапати на исто поле за промена на насоката (→ / ↓).
+    <!-- Status & Keyboard Tip -->
+    <p id="status-message" class="text-xs sm:text-sm text-[#5c5449] text-center mb-6 min-h-[1.25rem]">
+      Совет: Користете македонска кирилица. Кликнете на исто поле двапати за промена на насоката (→ / ↓).
     </p>
   </main>
 
-  <!-- Completion Modal -->
+  <!-- Congratulatory Modal -->
   <div id="celebration-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
     <div class="modal-card">
-      <div class="text-4xl mb-2" aria-hidden="true">🏆</div>
+      <div class="text-4xl mb-2" aria-hidden="true">🎉</div>
       <h2 id="modal-title" class="serif-title text-2xl font-extrabold tracking-wide mb-2">
         Браво!
       </h2>
-      <p class="text-sm text-[#4a443c] mb-5 leading-relaxed">
-        Успешно и точно го решивте целиот 11×11 крстозбор!
+      <p class="text-sm text-[#4a443b] mb-5 leading-relaxed">
+        Успешно и точно ги пополнивте сите полиња во крстозборот КОТЕЛЕЦ!
       </p>
       <button id="btn-close-modal" class="ctrl-btn primary w-full" type="button">
         Затвори
@@ -427,400 +367,297 @@
 
   <script>
     /**
-     * 11x11 Mathematically Verified Macedonian Scandinavian Crossword (Скандинавка)
-     *
-     * Every single horizontal and vertical word is a real, accurate Macedonian word,
-     * and every single intersection is automatically cross-checked at runtime.
+     * Exact 9x9 Macedonian Scandinavian Crossword Data
+     * 0-indexed rows 0..8, cols 0..8
      */
-    const GRID_SIZE = 11;
+    const GRID_SIZE = 9;
 
     const WORDS = [
-      // ==================== HORIZONTAL (→) ====================
-      {
-        id: 'A1',
-        direction: 'across',
-        row: 1,
-        col: 1,
-        answer: 'МАКЕДОНИЈА',
-        clue: 'Нашата татковина',
-        clueRow: 1,
-        clueCol: 0,
-      },
-      {
-        id: 'A2',
-        direction: 'across',
-        row: 2,
-        col: 1,
-        answer: 'ОХРИД',
-        clue: 'Град на светлината',
-        clueRow: 2,
-        clueCol: 0,
-      },
-      {
-        id: 'A3',
-        direction: 'across',
-        row: 2,
-        col: 7,
-        answer: 'ОКО',
-        clue: 'Орган за вид',
-        clueRow: 2,
-        clueCol: 6,
-      },
-      {
-        id: 'A4',
-        direction: 'across',
-        row: 3,
-        col: 1,
-        answer: 'РЕКА',
-        clue: 'Течна вода',
-        clueRow: 3,
-        clueCol: 0,
-      },
-      {
-        id: 'A5',
-        direction: 'across',
-        row: 3,
-        col: 6,
-        answer: 'ИКОНА',
-        clue: 'Света слика',
-        clueRow: 3,
-        clueCol: 5,
-      },
-      {
-        id: 'A6',
-        direction: 'across',
-        row: 4,
-        col: 1,
-        answer: 'ЕРОЗ',
-        clue: 'Грчки бог на љубовта',
-        clueRow: 4,
-        clueCol: 0,
-      },
-      {
-        id: 'A7',
-        direction: 'across',
-        row: 4,
-        col: 7,
-        answer: 'АСО',
-        clue: 'Највисока карта',
-        clueRow: 4,
-        clueCol: 6,
-      },
-      {
-        id: 'A8',
-        direction: 'across',
-        row: 6,
-        col: 1,
-        answer: 'СКОПЈЕ',
-        clue: 'Главен град на МК',
-        clueRow: 6,
-        clueCol: 0,
-      },
-      {
-        id: 'A9',
-        direction: 'across',
-        row: 6,
-        col: 8,
-        answer: 'РАК',
-        clue: 'Морско животно',
-        clueRow: 6,
-        clueCol: 7,
-      },
-      {
-        id: 'A10',
-        direction: 'across',
-        row: 7,
-        col: 1,
-        answer: 'АД',
-        clue: 'Пекол',
-        clueRow: 7,
-        clueCol: 0,
-      },
-      {
-        id: 'A11',
-        direction: 'across',
-        row: 7,
-        col: 4,
-        answer: 'ОРО',
-        clue: 'Народен танц',
-        clueRow: 7,
-        clueCol: 3,
-      },
-      {
-        id: 'A12',
-        direction: 'across',
-        row: 7,
-        col: 8,
-        answer: 'АСО',
-        clue: 'Прв, најдобар',
-        clueRow: 7,
-        clueCol: 7,
-      },
-      {
-        id: 'A13',
-        direction: 'across',
-        row: 8,
-        col: 1,
-        answer: 'РЕК',
-        clue: 'Енерг. комбинат (скр.)',
-        clueRow: 8,
-        clueCol: 0,
-      },
-      {
-        id: 'A14',
-        direction: 'across',
-        row: 8,
-        col: 6,
-        answer: 'МОРЕ',
-        clue: 'Солена вода',
-        clueRow: 8,
-        clueCol: 5,
-      },
-      {
-        id: 'A15',
-        direction: 'across',
-        row: 9,
-        col: 1,
-        answer: 'МАСА',
-        clue: 'Парче мебел',
-        clueRow: 9,
-        clueCol: 0,
-      },
-      {
-        id: 'A16',
-        direction: 'across',
-        row: 9,
-        col: 7,
-        answer: 'ДОМ',
-        clue: 'Куќа, живеалиште',
-        clueRow: 9,
-        clueCol: 6,
-      },
-      {
-        id: 'A17',
-        direction: 'across',
-        row: 10,
-        col: 1,
-        answer: 'АТОМ',
-        clue: 'Најмала честичка',
-        clueRow: 10,
-        clueCol: 0,
-      },
-      {
-        id: 'A18',
-        direction: 'across',
-        row: 10,
-        col: 6,
-        answer: 'ЕЛЕН',
-        clue: 'Шумско животно',
-        clueRow: 10,
-        clueCol: 5,
-      },
-
-      // ==================== VERTICAL (↓) ====================
+      // ==================== DOWN (↓) from Row 0 ====================
       {
         id: 'D1',
         direction: 'down',
+        clueRow: 0,
+        clueCol: 1,
         row: 1,
         col: 1,
         answer: 'МОРЕ',
         clue: 'Голема солена вода',
-        clueRow: 0,
-        clueCol: 1,
       },
       {
         id: 'D2',
         direction: 'down',
-        row: 1,
-        col: 2,
-        answer: 'АХЕР',
-        clue: 'Долина во мит.',
         clueRow: 0,
         clueCol: 2,
+        row: 1,
+        col: 2,
+        answer: 'ОРЕЛ',
+        clue: 'Птица грабливка',
       },
       {
         id: 'D3',
         direction: 'down',
-        row: 1,
-        col: 3,
-        answer: 'КРКО',
-        clue: 'Крцкање (оном.)',
         clueRow: 0,
         clueCol: 3,
+        row: 1,
+        col: 3,
+        answer: 'РЕКА',
+        clue: 'Воден тек',
       },
       {
         id: 'D4',
         direction: 'down',
-        row: 1,
-        col: 4,
-        answer: 'ЕИАЗ',
-        clue: 'Внимавајте!',
         clueRow: 0,
         clueCol: 4,
+        row: 1,
+        col: 4,
+        answer: 'ЕЛАН',
+        clue: 'Залет, полет',
       },
       {
         id: 'D5',
         direction: 'down',
-        row: 1,
-        col: 5,
-        answer: 'ДД',
-        clue: 'Правна форма',
         clueRow: 0,
-        clueCol: 5,
+        clueCol: 6,
+        row: 1,
+        col: 6,
+        answer: 'САМО',
+        clue: 'Единствено, исклучиво',
       },
       {
         id: 'D6',
         direction: 'down',
-        row: 1,
-        col: 6,
-        answer: 'ОИ',
-        clue: 'Олимписки игри',
         clueRow: 0,
-        clueCol: 6,
+        clueCol: 7,
+        row: 1,
+        col: 7,
+        answer: 'АНИС',
+        clue: 'Ароматичен зачин',
       },
       {
         id: 'D7',
         direction: 'down',
-        row: 1,
-        col: 7,
-        answer: 'НОКА',
-        clue: 'Врвна марка',
         clueRow: 0,
-        clueCol: 7,
+        clueCol: 8,
+        row: 1,
+        col: 8,
+        answer: 'МАРА',
+        clue: 'Женско име',
       },
+
+      // ==================== ACROSS (→) in Rows 1..4 ====================
+      {
+        id: 'A1',
+        direction: 'across',
+        clueRow: 1,
+        clueCol: 0,
+        row: 1,
+        col: 1,
+        answer: 'МОРЕ',
+        clue: 'Голема солена вода',
+      },
+      {
+        id: 'A2',
+        direction: 'across',
+        clueRow: 1,
+        clueCol: 5,
+        row: 1,
+        col: 6,
+        answer: 'САМ',
+        clue: 'Без друштво',
+      },
+      {
+        id: 'A3',
+        direction: 'across',
+        clueRow: 2,
+        clueCol: 0,
+        row: 2,
+        col: 1,
+        answer: 'ОРЕЛ',
+        clue: 'Птица грабливка',
+      },
+      {
+        id: 'A4',
+        direction: 'across',
+        clueRow: 2,
+        clueCol: 5,
+        row: 2,
+        col: 6,
+        answer: 'АНА',
+        clue: 'Женско име',
+      },
+      {
+        id: 'A5',
+        direction: 'across',
+        clueRow: 3,
+        clueCol: 0,
+        row: 3,
+        col: 1,
+        answer: 'РЕКА',
+        clue: 'Природен воден тек',
+      },
+      {
+        id: 'A6',
+        direction: 'across',
+        clueRow: 3,
+        clueCol: 5,
+        row: 3,
+        col: 6,
+        answer: 'МИР',
+        clue: 'Спокој, без војна',
+      },
+      {
+        id: 'A7',
+        direction: 'across',
+        clueRow: 4,
+        clueCol: 0,
+        row: 4,
+        col: 1,
+        answer: 'ЕЛАН',
+        clue: 'Залет, воодушевување',
+      },
+      {
+        id: 'A8',
+        direction: 'across',
+        clueRow: 4,
+        clueCol: 5,
+        row: 4,
+        col: 6,
+        answer: 'ОСА',
+        clue: 'Инсект со осило',
+      },
+
+      // ==================== DOWN (↓) from Row 5 ====================
       {
         id: 'D8',
         direction: 'down',
-        row: 1,
-        col: 8,
-        answer: 'ИКОС',
-        clue: 'Црковен химн',
-        clueRow: 0,
-        clueCol: 8,
+        clueRow: 5,
+        clueCol: 1,
+        row: 6,
+        col: 1,
+        answer: 'СОН',
+        clue: 'Сониште',
       },
       {
         id: 'D9',
         direction: 'down',
-        row: 1,
-        col: 9,
-        answer: 'ЈОНО',
-        clue: 'Наелектризиран атом',
-        clueRow: 0,
-        clueCol: 9,
+        clueRow: 5,
+        clueCol: 2,
+        row: 6,
+        col: 2,
+        answer: 'ОКО',
+        clue: 'Орган за вид',
       },
       {
         id: 'D10',
         direction: 'down',
-        row: 1,
-        col: 10,
-        answer: 'АА',
-        clue: 'Удвоен вокал',
-        clueRow: 0,
-        clueCol: 10,
+        clueRow: 5,
+        clueCol: 3,
+        row: 6,
+        col: 3,
+        answer: 'НОС',
+        clue: 'Орган за мирис',
       },
-
-      // Bottom Half Verticals (split double-clues live on row 5)
       {
         id: 'D11',
         direction: 'down',
-        row: 6,
-        col: 1,
-        answer: 'САРМА',
-        clue: 'Јадење од зелка',
         clueRow: 5,
-        clueCol: 1,
+        clueCol: 5,
+        row: 6,
+        col: 5,
+        answer: 'ЛЕТ',
+        clue: 'Патување со авион',
       },
       {
         id: 'D12',
         direction: 'down',
-        row: 6,
-        col: 2,
-        answer: 'КДЕАТ',
-        clue: 'Каде одат (дијал.)',
         clueRow: 5,
-        clueCol: 2,
+        clueCol: 6,
+        row: 6,
+        col: 6,
+        answer: 'ЕГО',
+        clue: 'Сопствено „јас“',
       },
       {
         id: 'D13',
         direction: 'down',
-        row: 6,
-        col: 3,
-        answer: 'ОКСО',
-        clue: 'Кислород (преф.)',
         clueRow: 5,
-        clueCol: 3,
+        clueCol: 7,
+        row: 6,
+        col: 7,
+        answer: 'ТОП',
+        clue: 'Артилериско оружје',
+      },
+
+      // ==================== ACROSS (→) in Rows 6..8 ====================
+      {
+        id: 'A9',
+        direction: 'across',
+        clueRow: 6,
+        clueCol: 0,
+        row: 6,
+        col: 1,
+        answer: 'СОН',
+        clue: 'Тоа што се сонува',
       },
       {
-        id: 'D14',
-        direction: 'down',
-        row: 6,
-        col: 4,
-        answer: 'ПОАМ',
-        clue: 'Разбирам (разг.)',
-        clueRow: 5,
+        id: 'A10',
+        direction: 'across',
+        clueRow: 6,
         clueCol: 4,
-      },
-      {
-        id: 'D15',
-        direction: 'down',
         row: 6,
         col: 5,
-        answer: 'ЈР',
-        clue: 'Јужна река (скр.)',
-        clueRow: 5,
-        clueCol: 5,
+        answer: 'ЛЕТ',
+        clue: 'Патување со авион',
       },
       {
-        id: 'D16',
-        direction: 'down',
-        row: 6,
-        col: 6,
-        answer: 'ЕОМЕ',
-        clue: 'Дрвен сад',
-        clueRow: 5,
-        clueCol: 6,
+        id: 'A11',
+        direction: 'across',
+        clueRow: 7,
+        clueCol: 0,
+        row: 7,
+        col: 1,
+        answer: 'ОКО',
+        clue: 'Орган за вид',
       },
       {
-        id: 'D17',
-        direction: 'down',
-        row: 6,
-        col: 8,
-        answer: 'РАРД',
-        clue: 'Ретко (ср.)',
-        clueRow: 5,
-        clueCol: 8,
+        id: 'A12',
+        direction: 'across',
+        clueRow: 7,
+        clueCol: 4,
+        row: 7,
+        col: 5,
+        answer: 'ЕГО',
+        clue: 'Сопствено „јас“',
       },
       {
-        id: 'D18',
-        direction: 'down',
-        row: 6,
-        col: 9,
-        answer: 'АСОО',
-        clue: 'Единица (мн.)',
-        clueRow: 5,
-        clueCol: 9,
+        id: 'A13',
+        direction: 'across',
+        clueRow: 8,
+        clueCol: 0,
+        row: 8,
+        col: 1,
+        answer: 'НОС',
+        clue: 'Орган за мирис',
       },
       {
-        id: 'D19',
-        direction: 'down',
-        row: 6,
-        col: 10,
-        answer: 'КОМН',
-        clue: 'Визант. династија',
-        clueRow: 5,
-        clueCol: 10,
+        id: 'A14',
+        direction: 'across',
+        clueRow: 8,
+        clueCol: 4,
+        row: 8,
+        col: 5,
+        answer: 'ТОП',
+        clue: 'Артилериско оружје',
       },
     ];
 
-    /**
-     * Build a 100% consistent matrix directly from WORDS.
-     * Any intersection conflict is logged immediately during development.
-     */
+    // Build lookup matrices and verify zero intersection conflicts
     const answerGrid = Array.from({ length: GRID_SIZE }, () =>
       Array(GRID_SIZE).fill(null)
     );
-    const clueMap = Array.from({ length: GRID_SIZE }, () =>
-      Array.from({ length: GRID_SIZE }, () => [])
+    const clueGrid = Array.from({ length: GRID_SIZE }, () =>
+      Array(GRID_SIZE).fill(null)
     );
     const wordCellsMap = {};
 
@@ -833,14 +670,14 @@
 
         if (answerGrid[r][c] && answerGrid[r][c] !== ch) {
           console.error(
-            `Conflict at (${r},${c}): '${answerGrid[r][c]}' vs '${ch}' (${word.id})`
+            `Intersection conflict at (${r},${c}): '${answerGrid[r][c]}' vs '${ch}' (${word.id})`
           );
         }
         answerGrid[r][c] = ch;
         cells.push({ r, c });
       }
       wordCellsMap[word.id] = cells;
-      clueMap[word.clueRow][word.clueCol].push(word);
+      clueGrid[word.clueRow][word.clueCol] = word;
     });
 
     // Interactive State
@@ -855,17 +692,23 @@
     );
 
     const gridEl = document.getElementById('crossword-grid');
-    const activeClueTextEl = document.getElementById('active-clue-text');
     const activeDirBadgeEl = document.getElementById('active-dir-badge');
+    const activeClueTextEl = document.getElementById('active-clue-text');
     const statusMessageEl = document.getElementById('status-message');
     const celebrationModal = document.getElementById('celebration-modal');
 
+    /**
+     * Find all words covering cell (r, c)
+     */
     function getWordsAt(r, c) {
       return WORDS.filter((w) =>
         wordCellsMap[w.id].some((pos) => pos.r === r && pos.c === c)
       );
     }
 
+    /**
+     * Get currently active word object
+     */
     function getActiveWord() {
       const wordsHere = getWordsAt(activeRow, activeCol);
       return (
@@ -875,12 +718,14 @@
       );
     }
 
+    /**
+     * Update cell highlighting and active clue bar
+     */
     function updateHighlights() {
       for (let r = 0; r < GRID_SIZE; r++) {
         for (let c = 0; c < GRID_SIZE; c++) {
-          const div = cellDivs[r][c];
-          if (div) {
-            div.classList.remove('active-cell', 'in-active-word');
+          if (cellDivs[r][c]) {
+            cellDivs[r][c].classList.remove('active-cell', 'in-active-word');
           }
         }
       }
@@ -893,8 +738,9 @@
             cellDivs[r][c].classList.add('in-active-word');
           }
         });
-        activeDirBadgeEl.textContent = activeDirection === 'across' ? '→' : '↓';
-        activeClueTextEl.textContent = `${activeWord.clue} (${activeWord.answer.length})`;
+        activeDirBadgeEl.textContent =
+          activeDirection === 'across' ? '→ Хоризонтално' : '↓ Вертикално';
+        activeClueTextEl.textContent = `${activeWord.clue} (${activeWord.answer.length} букви)`;
       }
 
       if (cellDivs[activeRow]?.[activeCol]) {
@@ -902,6 +748,9 @@
       }
     }
 
+    /**
+     * Focus a specific letter cell with optional preferred direction
+     */
     function focusCell(r, c, preferredDirection = null) {
       if (!answerGrid[r]?.[c]) return;
 
@@ -926,6 +775,9 @@
       if (input) input.focus();
     }
 
+    /**
+     * Move cursor forward (+1) or backward (-1) inside the active word
+     */
     function moveAlongDirection(step) {
       const activeWord = getActiveWord();
       if (!activeWord) return;
@@ -940,6 +792,9 @@
       }
     }
 
+    /**
+     * Clear validation styling on a cell
+     */
     function clearCellStatus(r, c) {
       const div = cellDivs[r][c];
       if (div) {
@@ -947,7 +802,10 @@
       }
     }
 
-    function checkIfCompleted(showFeedback = false) {
+    /**
+     * Check grid accuracy and open celebration modal if completely solved
+     */
+    function checkPuzzle(showFeedback = false) {
       let allFilled = true;
       let allCorrect = true;
       let wrongCount = 0;
@@ -989,6 +847,9 @@
       }
     }
 
+    /**
+     * Render the 9x9 Scandinavian Crossword Grid
+     */
     function renderGrid() {
       gridEl.innerHTML = '';
 
@@ -998,15 +859,12 @@
           cellDiv.className = 'grid-cell';
           cellDiv.setAttribute('role', 'gridcell');
 
-          const expected = answerGrid[r][c];
-          const cluesHere = clueMap[r][c];
-
           if (r === 0 && c === 0) {
-            // Classic corner emblem like "СУПЕР БЛА БЛА"
-            cellDiv.classList.add('emblem-cell');
-            cellDiv.innerHTML = '<span>СУПЕР</span><span>БЛА</span><span>БЛА</span>';
-          } else if (expected) {
-            // Letter input cell
+            // Corner Logo Cell
+            cellDiv.classList.add('logo-cell');
+            cellDiv.innerHTML = '<span>КОТЕЛЕЦ</span>';
+          } else if (answerGrid[r][c]) {
+            // Interactive Letter Cell
             cellDiv.classList.add('letter-cell');
             const input = document.createElement('input');
             input.type = 'text';
@@ -1018,6 +876,7 @@
             input.setAttribute('spellcheck', 'false');
             input.setAttribute('aria-label', `Ред ${r + 1}, Колона ${c + 1}`);
 
+            // Click toggles direction if clicking the already-active intersection cell
             input.addEventListener('mousedown', (e) => {
               if (activeRow === r && activeCol === c) {
                 const wordsHere = getWordsAt(r, c);
@@ -1039,16 +898,18 @@
               updateHighlights();
             });
 
+            // Auto-capitalize and advance to next cell
             input.addEventListener('input', (e) => {
               const char = e.target.value.slice(-1).toUpperCase();
               e.target.value = char;
               clearCellStatus(r, c);
               if (char.length === 1) {
                 moveAlongDirection(1);
-                checkIfCompleted(false);
+                checkPuzzle(false);
               }
             });
 
+            // Full Keyboard Navigation (Arrows, Backspace, Tab)
             input.addEventListener('keydown', (e) => {
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
@@ -1107,52 +968,30 @@
             inputs[r][c] = input;
             cellDivs[r][c] = cellDiv;
             cellDiv.appendChild(input);
-          } else if (cluesHere.length > 0) {
-            // Single or Split Double-Clue Cell
+          } else if (clueGrid[r][c]) {
+            // Clue Cell pointing to its word
+            const word = clueGrid[r][c];
             cellDiv.classList.add('clue-cell');
 
-            if (cluesHere.length === 1) {
-              const w = cluesHere[0];
-              const part = document.createElement('div');
-              part.className = 'clue-part';
-              part.textContent = w.clue;
+            const textSpan = document.createElement('span');
+            textSpan.className = 'clue-text';
+            textSpan.textContent = word.clue;
 
-              const arrow = document.createElement('span');
-              arrow.className = `clue-arrow ${
-                w.direction === 'across' ? 'arrow-right' : 'arrow-down'
-              }`;
-              arrow.textContent = w.direction === 'across' ? '→' : '↓';
-              part.appendChild(arrow);
+            const arrowSpan = document.createElement('span');
+            arrowSpan.className = `clue-arrow ${
+              word.direction === 'across' ? 'arrow-right' : 'arrow-down'
+            }`;
+            arrowSpan.textContent = word.direction === 'across' ? '→' : '↓';
 
-              cellDiv.addEventListener('click', () => {
-                focusCell(w.row, w.col, w.direction);
-              });
-              cellDiv.appendChild(part);
-            } else {
-              const split = document.createElement('div');
-              split.className = 'clue-split';
-              cluesHere.forEach((w) => {
-                const part = document.createElement('div');
-                part.className = 'clue-part';
-                part.textContent = w.clue;
+            cellDiv.appendChild(textSpan);
+            cellDiv.appendChild(arrowSpan);
 
-                const arrow = document.createElement('span');
-                arrow.className = `clue-arrow ${
-                  w.direction === 'across' ? 'arrow-right' : 'arrow-down'
-                }`;
-                arrow.textContent = w.direction === 'across' ? '→' : '↓';
-                part.appendChild(arrow);
-
-                part.addEventListener('click', (e) => {
-                  e.stopPropagation();
-                  focusCell(w.row, w.col, w.direction);
-                });
-                split.appendChild(part);
-              });
-              cellDiv.appendChild(split);
-            }
+            cellDiv.addEventListener('click', () => {
+              focusCell(word.row, word.col, word.direction);
+            });
           } else {
-            cellDiv.classList.add('blank-cell');
+            // Decorative separator / filled cell
+            cellDiv.classList.add('decorative-cell');
           }
 
           gridEl.appendChild(cellDiv);
@@ -1160,9 +999,9 @@
       }
     }
 
-    // Button Handlers
+    // Control Button Handlers
     document.getElementById('btn-check').addEventListener('click', () => {
-      checkIfCompleted(true);
+      checkPuzzle(true);
     });
 
     document
@@ -1175,7 +1014,7 @@
           cellDivs[activeRow][activeCol].classList.add('status-correct');
           statusMessageEl.textContent = `Откриена е буквата „${expected}“.`;
           moveAlongDirection(1);
-          checkIfCompleted(false);
+          checkPuzzle(false);
         }
       });
 
@@ -1190,7 +1029,7 @@
           cellDivs[r][c].classList.add('status-correct');
         });
         statusMessageEl.textContent = `Откриен е зборот „${activeWord.answer}“.`;
-        checkIfCompleted(false);
+        checkPuzzle(false);
       });
 
     document.getElementById('btn-reset').addEventListener('click', () => {
@@ -1216,10 +1055,10 @@
       }
     });
 
-    // Boot
+    // Initialize
     renderGrid();
     focusCell(1, 1, 'across');
   </script>
 </body>
 </html>
-
+             
